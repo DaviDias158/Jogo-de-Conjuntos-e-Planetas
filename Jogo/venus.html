@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Vênus — Jogo dos Conjuntos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #1c0b1b, #4a1c2f);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .area-conjuntos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .conjunto {
+      border: 2px dashed white;
+      border-radius: 15px;
+      padding: 15px;
+      width: 220px;
+      min-height: 180px;
+    }
+
+    .conjunto h3 {
+      margin-top: 0;
+    }
+
+    .opcoes {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .opcao {
+      padding: 10px 20px;
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: grab;
+    }
+
+    .next-button {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💗 Fase Vênus — Artistas e Cientistas</h1>
+  <p>Arraste cada nome para o conjunto correto. Lembre-se que há uma área de interseção entre pintores e escultores!</p>
+
+  <div class="area-conjuntos">
+    <div class="conjunto" id="conjuntoA"><h3>Conjunto A — Pintores</h3></div>
+    <div class="conjunto" id="conjuntoAB"><h3>Interseção A ∩ B</h3></div>
+    <div class="conjunto" id="conjuntoB"><h3>Conjunto B — Escultores</h3></div>
+    <div class="conjunto" id="conjuntoC"><h3>Conjunto C — Cientistas</h3></div>
+  </div>
+
+  <div class="opcoes" id="opcoes">
+    <button class="opcao" draggable="true">Leonardo da Vinci</button>
+    <button class="opcao" draggable="true">Vincent van Gogh</button>
+    <button class="opcao" draggable="true">Tarsila do Amaral</button>
+    <button class="opcao" draggable="true">Frida Kahlo</button>
+
+    <button class="opcao" draggable="true">Donatello</button>
+    <button class="opcao" draggable="true">Barbara Hepworth</button>
+    <button class="opcao" draggable="true">Auguste Rodin</button>
+    <button class="opcao" draggable="true">Camille Claudel</button>
+
+    <button class="opcao" draggable="true">Michelangelo</button>
+    <button class="opcao" draggable="true">Louise Bourgeois</button>
+
+    <button class="opcao" draggable="true">Albert Einstein</button>
+    <button class="opcao" draggable="true">Marie Curie</button>
+    <button class="opcao" draggable="true">Galileo Galilei</button>
+    <button class="opcao" draggable="true">Barbara McClintock</button>
+  </div>
+
+  <button class="next-button" id="proximaFase" onclick="window.location.href='terra.html'">🌍 Ir para Terra</button>
+
+  <script>
+    const respostas = {
+      "Leonardo da Vinci": "conjuntoA",
+      "Vincent van Gogh": "conjuntoA",
+      "Tarsila do Amaral": "conjuntoA",
+      "Frida Kahlo": "conjuntoA",
+      "Donatello": "conjuntoB",
+      "Barbara Hepworth": "conjuntoB",
+      "Auguste Rodin": "conjuntoB",
+      "Camille Claudel": "conjuntoB",
+      "Michelangelo": "conjuntoAB",
+      "Louise Bourgeois": "conjuntoAB",
+      "Albert Einstein": "conjuntoC",
+      "Marie Curie": "conjuntoC",
+      "Galileo Galilei": "conjuntoC",
+      "Barbara McClintock": "conjuntoC"
+    };
+
+    const botoes = document.querySelectorAll('.opcao');
+    const conjuntos = document.querySelectorAll('.conjunto');
+    let pontuacao = 0;
+
+    botoes.forEach(botao => {
+      botao.addEventListener('dragstart', e => {
+        e.dataTransfer.setData("text", botao.textContent);
+      });
+    });
+
+    conjuntos.forEach(conjunto => {
+      conjunto.addEventListener('dragover', e => e.preventDefault());
+      conjunto.addEventListener('drop', e => {
+        e.preventDefault();
+        const nome = e.dataTransfer.getData("text");
+        const destino = conjunto.id;
+
+        if (respostas[nome] === destino) {
+          const botao = Array.from(document.querySelectorAll('.opcao')).find(op => op.textContent === nome);
+          if (botao) {
+            conjunto.appendChild(botao);
+            botao.style.backgroundColor = "#4CAF50"; // indica acerto
+            botao.draggable = false;
+            pontuacao++;
+            if (pontuacao === Object.keys(respostas).length) {
+              document.getElementById('proximaFase').style.display = 'inline-block';
+            }
+          }
+        } else {
+          alert("Esse item não pertence a esse conjunto.");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Explorando o Sistema Solar</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #0b0c1b, #1c1f4a);
+      color: #ffffff;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      max-width: 600px;
+      font-size: 18px;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      background-color: #ff9800;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e68900;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛸 Jogo dos Conjuntos: Missão Sistema Solar</h1>
+  <p>
+    Você é um alienígena 👽 curioso que viajou para o Sistema Solar com o objetivo de conhecer todos os planetas!<br>
+    Para pousar em cada planeta, será necessário resolver desafios de conjuntos sobre Astronomia, Espaço e Mitologia.<br><br>
+    Prepare sua nave e comece agora sua jornada planetária pelo conhecimento!
+  </p>
+
+  <button onclick="irParaMercurio()">🚀 Ir para Mercúrio</button>
+
+  <script>
+    function irParaMercurio() {
+      window.location.href = "mercurio.html";
+    }
+  </script>
+
+</body>
+</html>

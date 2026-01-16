@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Marte — Corrida Espacial</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #5a1a1a, #b83232);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .area-conjuntos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .conjunto {
+      border: 2px dashed white;
+      border-radius: 15px;
+      padding: 15px;
+      width: 240px;
+      min-height: 180px;
+    }
+
+    .conjunto h3 {
+      margin-top: 0;
+    }
+
+    .opcoes {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .opcao {
+      padding: 10px 20px;
+      background-color: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: grab;
+    }
+
+    .next-button {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔴 Fase Marte — Corrida Espacial</h1>
+  <p>Arraste cada conquista para o país ou categoria correta. Lembre-se que alguns marcos foram esforços conjuntos!</p>
+
+  <div class="area-conjuntos">
+    <div class="conjunto" id="conjuntoA"><h3>Conjunto A — União Soviética</h3></div>
+    <div class="conjunto" id="conjuntoC"><h3>Conjunto C — Interseção</h3></div>
+    <div class="conjunto" id="conjuntoB"><h3>Conjunto B — Estados Unidos</h3></div>
+  </div>
+
+  <div class="opcoes" id="opcoes">
+    <button class="opcao" draggable="true">Primeiro satélite artificial</button>
+    <button class="opcao" draggable="true">Yuri Gagarin</button>
+    <button class="opcao" draggable="true">Primeira nave na Lua</button>
+    <button class="opcao" draggable="true">Valentina Tereshkova</button>
+    <button class="opcao" draggable="true">Primeiras amostras lunares</button>
+
+    <button class="opcao" draggable="true">Neil Armstrong</button>
+    <button class="opcao" draggable="true">Primeira Sonda em Marte</button>
+
+    <button class="opcao" draggable="true">Estação Espacial Internacional</button>
+    <button class="opcao" draggable="true">Tratado Espaço Exterior</button>
+  </div>
+
+  <button class="next-button" id="proximaFase" onclick="window.location.href='jupiter.html'">🌩️ Ir para Júpiter</button>
+
+  <script>
+    const respostas = {
+      "Primeiro satélite artificial": "conjuntoA",
+      "Yuri Gagarin": "conjuntoA",
+      "Primeira nave na Lua": "conjuntoA",
+      "Valentina Tereshkova": "conjuntoA",
+      "Primeiras amostras lunares": "conjuntoA",
+
+      "Neil Armstrong": "conjuntoB",
+      "Primeira Sonda em Marte": "conjuntoB",
+
+      "Estação Espacial Internacional": "conjuntoC",
+      "Tratado Espaço Exterior": "conjuntoC"
+    };
+
+    const botoes = document.querySelectorAll('.opcao');
+    const conjuntos = document.querySelectorAll('.conjunto');
+    let pontuacao = 0;
+
+    botoes.forEach(botao => {
+      botao.addEventListener('dragstart', e => {
+        e.dataTransfer.setData("text", botao.textContent);
+      });
+    });
+
+    conjuntos.forEach(conjunto => {
+      conjunto.addEventListener('dragover', e => e.preventDefault());
+      conjunto.addEventListener('drop', e => {
+        e.preventDefault();
+        const nome = e.dataTransfer.getData("text");
+        const destino = conjunto.id;
+
+        if (respostas[nome] === destino) {
+          const botao = Array.from(document.querySelectorAll('.opcao')).find(op => op.textContent === nome);
+          if (botao) {
+            conjunto.appendChild(botao);
+            botao.style.backgroundColor = "#4CAF50";
+            botao.draggable = false;
+            pontuacao++;
+            if (pontuacao === Object.keys(respostas).length) {
+              document.getElementById('proximaFase').style.display = 'inline-block';
+            }
+          }
+        } else {
+          alert("Esse item não pertence a esse conjunto.");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

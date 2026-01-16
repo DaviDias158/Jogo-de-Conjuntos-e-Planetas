@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Urano — Missões Espaciais</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #5c6d7f, #aab8c2);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .area-conjuntos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .conjunto {
+      border: 2px dashed white;
+      border-radius: 15px;
+      padding: 15px;
+      width: 220px;
+      min-height: 180px;
+    }
+
+    .conjunto h3 {
+      margin-top: 0;
+    }
+
+    .opcoes {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .opcao {
+      padding: 10px 20px;
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: grab;
+    }
+
+    .next-button {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚪ Fase Urano — Missões Espaciais</h1>
+  <p>Arraste cada missão para o conjunto correspondente. Atenção para as híbridas e as que nunca saíram do papel!</p>
+
+  <div class="area-conjuntos">
+    <div class="conjunto" id="conjuntoA"><h3>Conjunto A — Missões Tripuladas</h3></div>
+    <div class="conjunto" id="conjuntoB"><h3>Conjunto B — Missões Não Tripuladas</h3></div>
+    <div class="conjunto" id="conjuntoC"><h3>Conjunto C — Interseção (Híbridas ou Orbitais)</h3></div>
+    <div class="conjunto" id="conjuntoD"><h3>Conjunto D — Missões Canceladas</h3></div>
+    <div class="conjunto" id="conjuntoE"><h3>Conjunto E — Missões Planejadas</h3></div>
+  </div>
+
+  <div class="opcoes" id="opcoes">
+    <button class="opcao" draggable="true">Apollo 11</button>
+    <button class="opcao" draggable="true">Vostok 1</button>
+    <button class="opcao" draggable="true">Soyuz</button>
+    <button class="opcao" draggable="true">Skylab</button>
+    <button class="opcao" draggable="true">Apollo 13</button>
+
+    <button class="opcao" draggable="true">Sputnik 1</button>
+    <button class="opcao" draggable="true">Luna 9</button>
+    <button class="opcao" draggable="true">Voyager 1</button>
+    <button class="opcao" draggable="true">Juno</button>
+    <button class="opcao" draggable="true">Pioneer 10</button>
+
+    <button class="opcao" draggable="true">Missões do Hubbles</button>
+    <button class="opcao" draggable="true">Spacelab</button>
+
+    <button class="opcao" draggable="true">Mars One</button>
+    <button class="opcao" draggable="true">Projeto Orion (Nuclear)</button>
+    <button class="opcao" draggable="true">Constellation</button>
+    <button class="opcao" draggable="true">Daedalus Project</button>
+
+    <button class="opcao" draggable="true">Artemis I</button>
+    <button class="opcao" draggable="true">Lunar Gateway</button>
+    <button class="opcao" draggable="true">Tiangong</button>
+    <button class="opcao" draggable="true">X-37B</button>
+  </div>
+
+  <button class="next-button" id="proximaFase" onclick="window.location.href = 'netuno.html';">🔵 Ir para Netuno</button>
+
+  <script>
+    const respostas = {
+      "Apollo 11": "conjuntoA",
+      "Vostok 1": "conjuntoA",
+      "Soyuz": "conjuntoA",
+      "Skylab": "conjuntoA",
+      "Apollo 13": "conjuntoA",
+
+      "Sputnik 1": "conjuntoB",
+      "Luna 9": "conjuntoB",
+      "Voyager 1": "conjuntoB",
+      "Juno": "conjuntoB",
+      "Pioneer 10": "conjuntoB",
+
+      "Missões do Hubbles": "conjuntoC",
+      "Spacelab": "conjuntoC",
+
+      "Mars One": "conjuntoD",
+      "Projeto Orion (Nuclear)": "conjuntoD",
+      "Constellation": "conjuntoD",
+      "Daedalus Project": "conjuntoD",
+
+      "Artemis I": "conjuntoE",
+      "Lunar Gateway": "conjuntoE",
+      "Tiangong": "conjuntoE",
+      "X-37B": "conjuntoE"
+    };
+
+    const botoes = document.querySelectorAll('.opcao');
+    const conjuntos = document.querySelectorAll('.conjunto');
+    let pontuacao = 0;
+
+    botoes.forEach(botao => {
+      botao.addEventListener('dragstart', e => {
+        e.dataTransfer.setData("text", botao.textContent);
+      });
+    });
+
+    conjuntos.forEach(conjunto => {
+      conjunto.addEventListener('dragover', e => e.preventDefault());
+      conjunto.addEventListener('drop', e => {
+        e.preventDefault();
+        const nome = e.dataTransfer.getData("text");
+        const destino = conjunto.id;
+
+        if (respostas[nome] === destino) {
+          const botao = Array.from(document.querySelectorAll('.opcao')).find(op => op.textContent === nome);
+          if (botao) {
+            conjunto.appendChild(botao);
+            botao.style.backgroundColor = "#4CAF50";
+            botao.draggable = false;
+            pontuacao++;
+            if (pontuacao === Object.keys(respostas).length) {
+              document.getElementById('proximaFase').style.display = 'inline-block';
+            }
+          }
+        } else {
+          alert("Essa missão não pertence a esse conjunto.");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

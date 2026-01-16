@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Júpiter — Obras Literárias</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #3e1f47, #a54f7b);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .area-conjuntos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .conjunto {
+      border: 2px dashed white;
+      border-radius: 15px;
+      padding: 15px;
+      width: 240px;
+      min-height: 180px;
+    }
+
+    .conjunto h3 {
+      margin-top: 0;
+    }
+
+    .opcoes {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .opcao {
+      padding: 10px 20px;
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: grab;
+    }
+
+    .next-button {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌩️ Fase Júpiter — Obras Literárias</h1>
+  <p>Arraste cada obra literária para o conjunto correspondente à língua original em que foi escrita.</p>
+
+  <div class="area-conjuntos">
+    <div class="conjunto" id="conjuntoA"><h3>Conjunto A — Escritos em Português</h3></div>
+    <div class="conjunto" id="conjuntoB"><h3>Conjunto B — Escritos em Inglês</h3></div>
+    <div class="conjunto" id="conjuntoC"><h3>Conjunto C — Escritos em Chinês</h3></div>
+    <div class="conjunto" id="conjuntoD"><h3>Conjunto D — Escritos em Espanhol</h3></div>
+    <div class="conjunto" id="conjuntoE"><h3>Conjunto E — Outras Línguas</h3></div>
+  </div>
+
+  <div class="opcoes" id="opcoes">
+    <button class="opcao" draggable="true">Dom Casmurro</button>
+    <button class="opcao" draggable="true">Os Sertões</button>
+    <button class="opcao" draggable="true">Os Lusíadas</button>
+
+    <button class="opcao" draggable="true">Frankenstein</button>
+    <button class="opcao" draggable="true">Sherlock Holmes</button>
+    <button class="opcao" draggable="true">Um Conto de Duas Cidades</button>
+
+    <button class="opcao" draggable="true">O Romance dos Três Reinos</button>
+    <button class="opcao" draggable="true">A Jornada ao Oeste</button>
+    <button class="opcao" draggable="true">O Sonho da Câmara Vermelha</button>
+
+    <button class="opcao" draggable="true">Don Quixote</button>
+    <button class="opcao" draggable="true">Cem Anos de Solidão</button>
+    <button class="opcao" draggable="true">A Casa dos Espíritos</button>
+
+    <button class="opcao" draggable="true">A Epopeia de Gilgamesh</button>
+    <button class="opcao" draggable="true">O Processo</button>
+    <button class="opcao" draggable="true">Os Miseráveis</button>
+  </div>
+
+  <button class="next-button" id="proximaFase" onclick="location.href='saturno.html'">🪐 Ir para Saturno</button>
+
+  <script>
+    const respostas = {
+      "Dom Casmurro": "conjuntoA",
+      "Os Sertões": "conjuntoA",
+      "Os Lusíadas": "conjuntoA",
+      "Frankenstein": "conjuntoB",
+      "Sherlock Holmes": "conjuntoB",
+      "Um Conto de Duas Cidades": "conjuntoB",
+      "O Romance dos Três Reinos": "conjuntoC",
+      "A Jornada ao Oeste": "conjuntoC",
+      "O Sonho da Câmara Vermelha": "conjuntoC",
+      "Don Quixote": "conjuntoD",
+      "Cem Anos de Solidão": "conjuntoD",
+      "A Casa dos Espíritos": "conjuntoD",
+      "A Epopeia de Gilgamesh": "conjuntoE",
+      "O Processo": "conjuntoE",
+      "Os Miseráveis": "conjuntoE"
+    };
+
+    const botoes = document.querySelectorAll('.opcao');
+    const conjuntos = document.querySelectorAll('.conjunto');
+    let pontuacao = 0;
+
+    botoes.forEach(botao => {
+      botao.addEventListener('dragstart', e => {
+        e.dataTransfer.setData("text", botao.textContent);
+      });
+    });
+
+    conjuntos.forEach(conjunto => {
+      conjunto.addEventListener('dragover', e => e.preventDefault());
+      conjunto.addEventListener('drop', e => {
+        e.preventDefault();
+        const nome = e.dataTransfer.getData("text");
+        const destino = conjunto.id;
+
+        if (respostas[nome] === destino) {
+          const botao = Array.from(document.querySelectorAll('.opcao')).find(op => op.textContent === nome);
+          if (botao) {
+            conjunto.appendChild(botao);
+            botao.style.backgroundColor = "#4CAF50";
+            botao.draggable = false;
+            pontuacao++;
+            if (pontuacao === Object.keys(respostas).length) {
+              document.getElementById('proximaFase').style.display = 'inline-block';
+            }
+          }
+        } else {
+          alert("Essa obra não pertence a esse conjunto.");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

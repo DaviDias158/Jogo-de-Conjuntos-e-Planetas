@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Saturno — Fenômenos Astronômicos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #1c0b1b, #4a1c2f);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .area-conjuntos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .conjunto {
+      border: 2px dashed white;
+      border-radius: 15px;
+      padding: 15px;
+      width: 220px;
+      min-height: 180px;
+    }
+
+    .conjunto h3 {
+      margin-top: 0;
+    }
+
+    .opcoes {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .opcao {
+      padding: 10px 20px;
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: grab;
+    }
+
+    .next-button {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🪐 Fase Saturno — Fenômenos Astronômicos</h1>
+  <p>Arraste cada fenômeno para o conjunto correto. Lembre-se que há interseções entre fenômenos estelares, planetários e cosmológicos!</p>
+
+  <div class="area-conjuntos">
+    <div class="conjunto" id="conjuntoA"><h3>Conjunto A — Fenômenos Estelares</h3></div>
+    <div class="conjunto" id="conjuntoB"><h3>Conjunto B — Fenômenos Planetários</h3></div>
+    <div class="conjunto" id="conjuntoC"><h3>Conjunto C — Interseção A ∩ B</h3></div>
+    <div class="conjunto" id="conjuntoD"><h3>Conjunto D — Fenômenos Cosmológicos</h3></div>
+  </div>
+
+  <div class="opcoes" id="opcoes">
+    <button class="opcao" draggable="true">Supernova</button>
+    <button class="opcao" draggable="true">Pulsar</button>
+    <button class="opcao" draggable="true">Fusão Nuclear Natural</button>
+
+    <button class="opcao" draggable="true">Atividade Vulcânica</button>
+    <button class="opcao" draggable="true">Mares</button>
+    <button class="opcao" draggable="true">Tem Atmosfera</button>
+
+    <button class="opcao" draggable="true">Eclipses Solares</button>
+    <button class="opcao" draggable="true">Eclipses Lunares</button>
+    <button class="opcao" draggable="true">Auroras</button>
+
+    <button class="opcao" draggable="true">Buracos Negros Supermassivos</button>
+    <button class="opcao" draggable="true">Matéria Escura</button>
+    <button class="opcao" draggable="true">Expansão do Universo</button>
+  </div>
+
+  <button class="next-button" id="proximaFase" onclick="window.location.href = 'urano.html';">⚪ Ir para Urano</button>
+
+
+  <script>
+    const respostas = {
+      "Supernova": "conjuntoA",
+      "Pulsar": "conjuntoA",
+      "Fusão Nuclear Natural": "conjuntoA",
+      "Atividade Vulcânica": "conjuntoB",
+      "Mares": "conjuntoB",
+      "Tem Atmosfera": "conjuntoB",
+      "Eclipses Solares": "conjuntoC",
+      "Eclipses Lunares": "conjuntoC",
+      "Auroras": "conjuntoC",
+      "Buracos Negros Supermassivos": "conjuntoD",
+      "Matéria Escura": "conjuntoD",
+      "Expansão do Universo": "conjuntoD"
+    };
+
+    const botoes = document.querySelectorAll('.opcao');
+    const conjuntos = document.querySelectorAll('.conjunto');
+    let pontuacao = 0;
+
+    botoes.forEach(botao => {
+      botao.addEventListener('dragstart', e => {
+        e.dataTransfer.setData("text", botao.textContent);
+      });
+    });
+
+    conjuntos.forEach(conjunto => {
+      conjunto.addEventListener('dragover', e => e.preventDefault());
+      conjunto.addEventListener('drop', e => {
+        e.preventDefault();
+        const nome = e.dataTransfer.getData("text");
+        const destino = conjunto.id;
+
+        if (respostas[nome] === destino) {
+          const botao = Array.from(document.querySelectorAll('.opcao')).find(op => op.textContent === nome);
+          if (botao) {
+            conjunto.appendChild(botao);
+            botao.style.backgroundColor = "#4CAF50"; // indica acerto
+            botao.draggable = false;
+            pontuacao++;
+            if (pontuacao === Object.keys(respostas).length) {
+              document.getElementById('proximaFase').style.display = 'inline-block';
+            }
+          }
+        } else {
+          alert("Esse fenômeno não pertence a esse conjunto.");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

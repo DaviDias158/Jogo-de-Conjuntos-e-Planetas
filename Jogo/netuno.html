@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Netuno — Animais Marinhos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #001f33, #004466);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .area-conjuntos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .conjunto {
+      border: 2px dashed white;
+      border-radius: 15px;
+      padding: 15px;
+      width: 220px;
+      min-height: 180px;
+    }
+
+    .conjunto h3 {
+      margin-top: 0;
+    }
+
+    .opcoes {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .opcao {
+      padding: 10px 20px;
+      background-color: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: grab;
+    }
+
+    .next-button {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌊 Fase Netuno — Animais Marinhos</h1>
+  <p>Arraste cada animal marinho para o conjunto correto de acordo com sua classificação.</p>
+
+  <div class="area-conjuntos">
+    <div class="conjunto" id="conjuntoA"><h3>Conjunto A — Peixes Cartilaginosos</h3></div>
+    <div class="conjunto" id="conjuntoB"><h3>Conjunto B — Peixes Ósseos</h3></div>
+    <div class="conjunto" id="conjuntoC"><h3>Conjunto C — Cetáceos</h3></div>
+    <div class="conjunto" id="conjuntoD"><h3>Conjunto D — Decapoda</h3></div>
+    <div class="conjunto" id="conjuntoE"><h3>Conjunto E — Scyphozoa</h3></div>
+  </div>
+
+  <div class="opcoes" id="opcoes">
+    <button class="opcao" draggable="true">Tubarão-Martelo</button>
+    <button class="opcao" draggable="true">Arraia-jamanta</button>
+    <button class="opcao" draggable="true">Peixe-serra</button>
+    <button class="opcao" draggable="true">Quimera-Fantasma</button>
+
+    <button class="opcao" draggable="true">Tamboril</button>
+    <button class="opcao" draggable="true">Peixe-Palhaço</button>
+    <button class="opcao" draggable="true">Baiacu</button>
+    <button class="opcao" draggable="true">Enguia-Elétrica</button>
+
+    <button class="opcao" draggable="true">Cachalote</button>
+    <button class="opcao" draggable="true">Narval</button>
+    <button class="opcao" draggable="true">Beluga</button>
+    <button class="opcao" draggable="true">Orca</button>
+
+    <button class="opcao" draggable="true">Camarão-Pistola</button>
+    <button class="opcao" draggable="true">Caranguejo-Aranha</button>
+    <button class="opcao" draggable="true">Lagosta-Espinhosa</button>
+    <button class="opcao" draggable="true">Lagostim</button>
+
+    <button class="opcao" draggable="true">Água-viva-da-lua</button>
+    <button class="opcao" draggable="true">Água-viva pintada</button>
+    <button class="opcao" draggable="true">Água-viva-invertida</button>
+    <button class="opcao" draggable="true">Água-viva-juba-de-leão</button>
+  </div>
+
+  <button class="next-button" id="proximaFase" onclick="window.location.href = 'finalDoJogo.html';">🚀 Finalizar Aventura! 🌌</button>
+
+  <script>
+    const respostas = {
+      "Tubarão-Martelo": "conjuntoA",
+      "Arraia-jamanta": "conjuntoA",
+      "Peixe-serra": "conjuntoA",
+      "Quimera-Fantasma": "conjuntoA",
+
+      "Tamboril": "conjuntoB",
+      "Peixe-Palhaço": "conjuntoB",
+      "Baiacu": "conjuntoB",
+      "Enguia-Elétrica": "conjuntoB",
+
+      "Cachalote": "conjuntoC",
+      "Narval": "conjuntoC",
+      "Beluga": "conjuntoC",
+      "Orca": "conjuntoC",
+
+      "Camarão-Pistola": "conjuntoD",
+      "Caranguejo-Aranha": "conjuntoD",
+      "Lagosta-Espinhosa": "conjuntoD",
+      "Lagostim": "conjuntoD",
+
+      "Água-viva-da-lua": "conjuntoE",
+      "Água-viva pintada": "conjuntoE",
+      "Água-viva-invertida": "conjuntoE",
+      "Água-viva-juba-de-leão": "conjuntoE"
+    };
+
+    const botoes = document.querySelectorAll('.opcao');
+    const conjuntos = document.querySelectorAll('.conjunto');
+    let pontuacao = 0;
+
+    botoes.forEach(botao => {
+      botao.addEventListener('dragstart', e => {
+        e.dataTransfer.setData("text", botao.textContent);
+      });
+    });
+
+    conjuntos.forEach(conjunto => {
+      conjunto.addEventListener('dragover', e => e.preventDefault());
+      conjunto.addEventListener('drop', e => {
+        e.preventDefault();
+        const nome = e.dataTransfer.getData("text");
+        const destino = conjunto.id;
+
+        if (respostas[nome] === destino) {
+          const botao = Array.from(document.querySelectorAll('.opcao')).find(op => op.textContent === nome);
+          if (botao) {
+            conjunto.appendChild(botao);
+            botao.style.backgroundColor = "#4CAF50";
+            botao.draggable = false;
+            pontuacao++;
+            if (pontuacao === Object.keys(respostas).length) {
+              document.getElementById('proximaFase').style.display = 'inline-block';
+            }
+          }
+        } else {
+          alert("Esse animal não pertence a esse conjunto.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Terra — Jogo dos Conjuntos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #3e8e41, #2c6a2d);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    .area-conjuntos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .conjunto {
+      border: 2px dashed white;
+      border-radius: 15px;
+      padding: 15px;
+      width: 220px;
+      min-height: 180px;
+    }
+
+    .conjunto h3 {
+      margin-top: 0;
+    }
+
+    .opcoes {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .opcao {
+      padding: 10px 20px;
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: grab;
+    }
+
+    .next-button {
+      display: none;
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌍 Fase Terra — História</h1>
+  <p>Arraste cada nome para o conjunto correto. Lembre-se das interseções entre os conjuntos!</p>
+
+  <div class="area-conjuntos">
+    <div class="conjunto" id="conjuntoA"><h3>🪶 Pré-História</h3></div>
+    <div class="conjunto" id="conjuntoB"><h3>🏛️ Idade Antiga</h3></div>
+    <div class="conjunto" id="conjuntoC"><h3>⚔️ Idade Média</h3></div>
+    <div class="conjunto" id="conjuntoD"><h3>🌍 Idade Moderna</h3></div>
+    <div class="conjunto" id="conjuntoE"><h3>🌐 Idade Contemporânea</h3></div>
+  </div>
+
+  <div class="opcoes" id="opcoes">
+    <button class="opcao" draggable="true" id="pinturas-rupestres">Pinturas rupestres</button>
+    <button class="opcao" draggable="true" id="roda">Roda</button>
+    <button class="opcao" draggable="true" id="domesticacao-do-fogo">Domesticação do fogo</button>
+
+    <button class="opcao" draggable="true" id="escrita-cuneiforme">Escrita Cuneiforme</button>
+    <button class="opcao" draggable="true" id="piramides-do-egito">Pirâmides do Egito</button>
+    <button class="opcao" draggable="true" id="democracia-em-atenas">Democracia em Atenas</button>
+
+    <button class="opcao" draggable="true" id="joana-darc">Joana dArc</button>
+    <button class="opcao" draggable="true" id="genghis-khan">Genghis Khan</button>
+    <button class="opcao" draggable="true" id="expansao-do-isla">Expansão do Islã</button>
+
+    <button class="opcao" draggable="true" id="queda-do-imperio-inca">Queda do Império Inca</button>
+    <button class="opcao" draggable="true" id="independencia-do-brasil">Independência do Brasil</button>
+    <button class="opcao" draggable="true" id="revolucao-francesa">Revolução Francesa</button>
+
+    <button class="opcao" draggable="true" id="revolucao-russa">Revolução Russa</button>
+    <button class="opcao" draggable="true" id="chegada-a-lua">Chegada à Lua</button>
+    <button class="opcao" draggable="true" id="internet">Internet</button>
+  </div>
+
+  <button class="next-button" id="proximaFase" onclick="window.location.href='marte.html'">🔴 Ir para Marte</button>
+
+  <script>
+    const respostas = {
+      "Pinturas rupestres": "conjuntoA",
+      "Roda": "conjuntoA",
+      "Domesticação do fogo": "conjuntoA",
+
+      "Escrita Cuneiforme": "conjuntoB",
+      "Pirâmides do Egito": "conjuntoB",
+      "Democracia em Atenas": "conjuntoB",
+
+      "Joana dArc": "conjuntoC",
+      "Genghis Khan": "conjuntoC",
+      "Expansão do Islã": "conjuntoC",
+
+      "Queda do Império Inca": "conjuntoD",
+      "Independência do Brasil": "conjuntoD",
+      "Revolução Francesa": "conjuntoD",
+
+      "Revolução Russa": "conjuntoE",
+      "Chegada à Lua": "conjuntoE",
+      "Internet": "conjuntoE"
+    };
+
+    const botoes = document.querySelectorAll('.opcao');
+    const conjuntos = document.querySelectorAll('.conjunto');
+    let pontuacao = 0;
+
+    botoes.forEach(botao => {
+      botao.addEventListener('dragstart', e => {
+        e.dataTransfer.setData("text", botao.textContent);
+      });
+    });
+
+    conjuntos.forEach(conjunto => {
+      conjunto.addEventListener('dragover', e => e.preventDefault());
+      conjunto.addEventListener('drop', e => {
+        e.preventDefault();
+        const nome = e.dataTransfer.getData("text");
+        const destino = conjunto.id;
+
+        if (respostas[nome] === destino) {
+          // Criando o botão novamente no destino
+          const novoBotao = document.createElement("button");
+          novoBotao.textContent = nome;
+          novoBotao.classList.add("opcao");
+          novoBotao.setAttribute("draggable", "true");
+
+          // Adicionando ao conjunto
+          conjunto.appendChild(novoBotao);
+
+          // Removendo o botão da área de opções
+          const nomeNormalizado = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, '-').replace("’", "-");
+          const botaoOriginal = document.getElementById(nomeNormalizado);
+          if (botaoOriginal) {
+            botaoOriginal.remove();
+          }
+
+          pontuacao++;
+
+          if (pontuacao === Object.keys(respostas).length) {
+            document.getElementById('proximaFase').style.display = 'inline-block';
+          }
+
+        } else {
+          alert("Esse item não pertence a esse conjunto.");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
